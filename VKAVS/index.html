@@ -1,0 +1,734 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Тепле Зерно — затишна кав’ярня зі свіжообсмаженою кавою та домашньою випічкою.">
+  <title>Тепле Зерно — затишна кав’ярня</title>
+  <style>
+    :root {
+      --cream: #f8f1e7;
+      --cream-dark: #eddfca;
+      --white: #fffaf3;
+      --coffee: #6f4a32;
+      --dark: #2c1b12;
+      --caramel: #d29a62;
+      --text: #46342a;
+      --error: #a52f22;
+      --success: #2f6b3a;
+    }
+
+    *, *::before, *::after {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: 80px;
+    }
+
+    body {
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      background: var(--cream);
+      color: var(--text);
+      line-height: 1.6;
+    }
+
+    h1, h2, h3, .logo {
+      font-family: Georgia, "Times New Roman", serif;
+      line-height: 1.2;
+    }
+
+    a { color: inherit; text-decoration: none; }
+    ul { list-style: none; }
+    button, input, select { font: inherit; }
+    button { cursor: pointer; }
+
+    :focus-visible {
+      outline: 3px solid var(--caramel);
+      outline-offset: 3px;
+    }
+
+    .container {
+      width: min(1100px, 100% - 32px);
+      margin: 0 auto;
+    }
+
+    .btn {
+      display: inline-block;
+      padding: 12px 26px;
+      border: none;
+      border-radius: 50px;
+      background: var(--caramel);
+      color: var(--dark);
+      font-weight: 700;
+      text-align: center;
+      transition: background 0.2s, transform 0.2s;
+    }
+
+    .btn:hover {
+      background: #e4b27d;
+      transform: translateY(-2px);
+    }
+
+    /* Шапка */
+    .header {
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      background: var(--dark);
+      color: var(--white);
+    }
+
+    .header-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      min-height: 72px;
+    }
+
+    .logo {
+      font-size: 1.45rem;
+      font-weight: 700;
+    }
+
+    .nav ul {
+      display: flex;
+      gap: 26px;
+    }
+
+    .nav a:hover { color: var(--caramel); }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .header .btn {
+      padding: 9px 18px;
+      font-size: 0.9rem;
+    }
+
+    .menu-toggle {
+      display: none;
+      width: 40px;
+      height: 40px;
+      border: 1px solid var(--coffee);
+      border-radius: 10px;
+      background: transparent;
+      color: var(--white);
+      font-size: 1.2rem;
+    }
+
+    /* Головний екран */
+    .hero {
+      padding: 90px 0;
+      background: linear-gradient(135deg, #2c1b12, #6f4a32);
+      color: var(--white);
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.3fr 1fr;
+      gap: 40px;
+      align-items: center;
+    }
+
+    .label {
+      color: var(--caramel);
+      font-weight: 700;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      font-size: 0.8rem;
+    }
+
+    .hero h1 {
+      margin: 16px 0 20px;
+      font-size: clamp(2.2rem, 6vw, 4rem);
+    }
+
+    .hero p.description {
+      max-width: 540px;
+      margin-bottom: 30px;
+      color: var(--cream-dark);
+      font-size: 1.15rem;
+    }
+
+    .cup {
+      display: grid;
+      place-items: center;
+      width: min(340px, 80vw);
+      aspect-ratio: 1;
+      margin: 0 auto;
+      border: 14px solid rgba(248, 241, 231, 0.12);
+      border-radius: 50%;
+      background: var(--cream);
+      font-size: clamp(6rem, 18vw, 9rem);
+      box-shadow: 0 25px 60px rgba(0, 0, 0, 0.35);
+    }
+
+    /* Секції */
+    .section { padding: 76px 0; }
+    .section-alt { background: var(--cream-dark); }
+
+    .section-title {
+      margin-bottom: 42px;
+      text-align: center;
+    }
+
+    .section-title h2 {
+      margin-bottom: 8px;
+      color: var(--dark);
+      font-size: clamp(1.8rem, 4vw, 2.5rem);
+    }
+
+    /* Переваги */
+    .features {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 20px;
+    }
+
+    .feature {
+      padding: 28px 20px;
+      border-radius: 20px;
+      background: var(--white);
+      text-align: center;
+    }
+
+    .feature span {
+      display: block;
+      margin-bottom: 12px;
+      font-size: 2.5rem;
+    }
+
+    .feature h3 {
+      margin-bottom: 8px;
+      color: var(--dark);
+      font-size: 1.15rem;
+    }
+
+    /* Меню */
+    .menu-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 22px;
+    }
+
+    .menu-card {
+      display: flex;
+      flex-direction: column;
+      padding: 26px;
+      border: 1px solid #dfcbb0;
+      border-radius: 20px;
+      background: var(--white);
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+
+    .menu-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 14px 30px rgba(44, 27, 18, 0.12);
+    }
+
+    .menu-icon { font-size: 2.4rem; }
+
+    .menu-card h3 {
+      margin: 10px 0 6px;
+      color: var(--dark);
+    }
+
+    .menu-card p { flex: 1; }
+
+    .menu-bottom {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-top: 20px;
+    }
+
+    .price {
+      color: var(--coffee);
+      font-size: 1.35rem;
+      font-weight: 800;
+    }
+
+    .choose {
+      padding: 8px 18px;
+      border: 2px solid var(--coffee);
+      border-radius: 50px;
+      background: transparent;
+      color: var(--coffee);
+      font-weight: 700;
+    }
+
+    .choose:hover {
+      background: var(--coffee);
+      color: var(--white);
+    }
+
+    .menu-note {
+      margin-top: 24px;
+      text-align: center;
+    }
+
+    /* Для гостей */
+    .guest-grid {
+      display: grid;
+      grid-template-columns: 1fr 1.2fr;
+      gap: 30px;
+    }
+
+    .info, .order-form {
+      padding: 32px;
+      border-radius: 22px;
+    }
+
+    .info {
+      background: var(--dark);
+      color: var(--cream);
+    }
+
+    .info h3 {
+      margin: 22px 0 6px;
+      color: var(--caramel);
+    }
+
+    .info h3:first-child { margin-top: 0; }
+    .info a:hover { color: var(--caramel); }
+
+    .order-form { background: var(--white); }
+    .order-form h3 { color: var(--dark); font-size: 1.5rem; }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+      margin: 20px 0;
+    }
+
+    .field.full { grid-column: 1 / -1; }
+
+    .field label {
+      display: block;
+      margin-bottom: 5px;
+      font-weight: 600;
+    }
+
+    .field input, .field select {
+      width: 100%;
+      min-height: 48px;
+      padding: 10px 14px;
+      border: 1px solid #cdb497;
+      border-radius: 12px;
+      background: #ffffff;
+      color: var(--text);
+    }
+
+    .order-form .btn { width: 100%; }
+
+    .form-message {
+      min-height: 26px;
+      margin-top: 14px;
+      color: var(--success);
+      font-weight: 600;
+      text-align: center;
+    }
+
+    .form-message.error { color: var(--error); }
+
+    .demo-note {
+      font-size: 0.85rem;
+      text-align: center;
+    }
+
+    /* Футер */
+    .footer {
+      padding: 36px 0;
+      background: var(--dark);
+      color: var(--cream-dark);
+      text-align: center;
+    }
+
+    .footer p { margin-top: 8px; }
+
+    /* Адаптивність */
+    @media (max-width: 900px) {
+      .menu-toggle { display: block; }
+
+      .nav {
+        display: none;
+        position: absolute;
+        top: 100%;
+        left: 0;
+        right: 0;
+        padding: 20px;
+        background: var(--dark);
+      }
+
+      .nav.open { display: block; }
+
+      .nav ul {
+        flex-direction: column;
+        align-items: center;
+        gap: 14px;
+      }
+
+      .features, .menu-grid { grid-template-columns: repeat(2, 1fr); }
+      .hero-grid, .guest-grid { grid-template-columns: 1fr; }
+    }
+
+    @media (max-width: 580px) {
+      .header-inner {
+        flex-wrap: wrap;
+        padding: 10px 0;
+      }
+
+      .header-actions {
+        width: 100%;
+        justify-content: space-between;
+      }
+
+      html { scroll-padding-top: 130px; }
+      .hero, .section { padding: 52px 0; }
+      .features, .menu-grid, .form-grid { grid-template-columns: 1fr; }
+      .info, .order-form { padding: 22px; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      * { transition: none !important; }
+    }
+  </style>
+</head>
+<body>
+
+  <header class="header" id="top">
+    <div class="container header-inner">
+      <a href="#top" class="logo">☕ Тепле Зерно</a>
+
+      <nav class="nav" id="nav" aria-label="Головне меню">
+        <ul>
+          <li><a href="#about">Про нас</a></li>
+          <li><a href="#menu">Меню</a></li>
+          <li><a href="#benefits">Переваги</a></li>
+          <li><a href="#contacts">Контакти</a></li>
+        </ul>
+      </nav>
+
+      <div class="header-actions">
+        <a href="#order" class="btn">Замовити з собою</a>
+        <button type="button" class="menu-toggle" id="menuToggle" aria-label="Меню" aria-controls="nav" aria-expanded="false">☰</button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" id="about">
+      <div class="container hero-grid">
+        <div>
+          <span class="label">Нова кав’ярня у вашому місті</span>
+          <h1>Свіжа кава та тепло в кожній чашці</h1>
+          <p class="description">
+            Аромат свіжообсмаженого зерна, м’яке світло й домашня випічка.
+            Забігайте по каву з собою або залишайтеся відпочити в затишному залі.
+          </p>
+          <a href="#menu" class="btn">Переглянути меню</a>
+        </div>
+        <div class="cup" aria-hidden="true">☕</div>
+      </div>
+    </section>
+
+    <section class="section" id="benefits">
+      <div class="container">
+        <div class="section-title">
+          <h2>Чому обирають нас</h2>
+          <p>Дрібниці, заради яких хочеться повертатися.</p>
+        </div>
+
+        <div class="features">
+          <article class="feature">
+            <span>🫘</span>
+            <h3>Свіже зерно</h3>
+            <p>Від перевірених обсмажувальників.</p>
+          </article>
+          <article class="feature">
+            <span>⏱️</span>
+            <h3>Ваш ритм</h3>
+            <p>Швидкі напої з собою або відпочинок у затишному залі.</p>
+          </article>
+          <article class="feature">
+            <span>🥐</span>
+            <h3>Домашня випічка</h3>
+            <p>Свіжа випічка та десерти щоранку.</p>
+          </article>
+          <article class="feature">
+            <span>🌿</span>
+            <h3>Є з чого обрати</h3>
+            <p>Альтернативне молоко та сезонні авторські напої.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-alt" id="menu">
+      <div class="container">
+        <div class="section-title">
+          <h2>Популярне меню</h2>
+          <p>Оберіть улюблене та перейдіть до передзамовлення.</p>
+        </div>
+
+        <div class="menu-grid">
+          <article class="menu-card">
+            <div class="menu-icon">☕</div>
+            <h3>Еспресо</h3>
+            <p>Насичений смак і щільна пінка. 30 мл.</p>
+            <div class="menu-bottom">
+              <span class="price">45 грн</span>
+              <button type="button" class="choose" data-item="Еспресо">Обрати</button>
+            </div>
+          </article>
+
+          <article class="menu-card">
+            <div class="menu-icon">☁️</div>
+            <h3>Капучино</h3>
+            <p>Еспресо з ніжною молочною піною. 250 мл.</p>
+            <div class="menu-bottom">
+              <span class="price">75 грн</span>
+              <button type="button" class="choose" data-item="Капучино">Обрати</button>
+            </div>
+          </article>
+
+          <article class="menu-card">
+            <div class="menu-icon">🥛</div>
+            <h3>Лате</h3>
+            <p>М’яка кава з великою кількістю молока. 350 мл.</p>
+            <div class="menu-bottom">
+              <span class="price">85 грн</span>
+              <button type="button" class="choose" data-item="Лате">Обрати</button>
+            </div>
+          </article>
+
+          <article class="menu-card">
+            <div class="menu-icon">🤎</div>
+            <h3>Флет-вайт</h3>
+            <p>Подвійний еспресо та шовковисте молоко. 200 мл.</p>
+            <div class="menu-bottom">
+              <span class="price">90 грн</span>
+              <button type="button" class="choose" data-item="Флет-вайт">Обрати</button>
+            </div>
+          </article>
+
+          <article class="menu-card">
+            <div class="menu-icon">🍵</div>
+            <h3>Какао / матча</h3>
+            <p>Шоколадне тепло або бадьора матча. 300 мл.</p>
+            <div class="menu-bottom">
+              <span class="price">80 / 100 грн</span>
+              <button type="button" class="choose" data-item="Какао">Обрати</button>
+            </div>
+          </article>
+
+          <article class="menu-card">
+            <div class="menu-icon">🥐</div>
+            <h3>Свіжий круасан</h3>
+            <p>Хрусткий зовні та ніжний усередині.</p>
+            <div class="menu-bottom">
+              <span class="price">70 грн</span>
+              <button type="button" class="choose" data-item="Круасан">Обрати</button>
+            </div>
+          </article>
+        </div>
+
+        <p class="menu-note">🌿 Вівсяне, мигдалеве або кокосове молоко: +20 грн. Про сезонні напої запитуйте в бариста.</p>
+      </div>
+    </section>
+
+    <section class="section" id="contacts">
+      <div class="container">
+        <div class="section-title">
+          <h2>Чекаємо на вас</h2>
+          <p>Завітайте в гості або замовте напій на зручний час.</p>
+        </div>
+
+        <div class="guest-grid">
+          <div class="info">
+            <h3>📍 Адреса</h3>
+            <p>вул. Кавова, 12, ваше місто</p>
+
+            <h3>🕘 Графік роботи</h3>
+            <p>Понеділок – п’ятниця: 08:00–20:00</p>
+            <p>Субота – неділя: 09:00–20:00</p>
+
+            <h3>📞 Телефон</h3>
+            <p>+38 (0XX) XXX-XX-XX</p>
+
+            <h3>📱 Соцмережі</h3>
+            <!-- Замініть # на посилання своїх сторінок -->
+            <p><a href="#">Instagram</a> · <a href="#">Facebook</a></p>
+          </div>
+
+          <form class="order-form" id="order">
+            <h3>Передзамовлення</h3>
+
+            <div class="form-grid">
+              <div class="field">
+                <label for="name">Ваше ім’я</label>
+                <input type="text" id="name" autocomplete="name" minlength="2" required>
+              </div>
+
+              <div class="field">
+                <label for="phone">Телефон</label>
+                <input type="tel" id="phone" autocomplete="tel" placeholder="+380..." required>
+              </div>
+
+              <div class="field">
+                <label for="item">Напій або випічка</label>
+                <select id="item" required>
+                  <option value="">Оберіть позицію</option>
+                  <option>Еспресо</option>
+                  <option>Капучино</option>
+                  <option>Лате</option>
+                  <option>Флет-вайт</option>
+                  <option>Какао</option>
+                  <option>Матча</option>
+                  <option>Круасан</option>
+                </select>
+              </div>
+
+              <div class="field">
+                <label for="milk">Молоко (якщо є в напої)</label>
+                <select id="milk">
+                  <option>Звичайне / не потрібне</option>
+                  <option>Вівсяне</option>
+                  <option>Мигдалеве</option>
+                  <option>Кокосове</option>
+                </select>
+              </div>
+
+              <div class="field">
+                <label for="date">Дата</label>
+                <input type="date" id="date" required>
+              </div>
+
+              <div class="field">
+                <label for="time">Час</label>
+                <input type="time" id="time" required>
+              </div>
+            </div>
+
+            <button type="submit" class="btn">Перевірити замовлення</button>
+            <p class="form-message" id="formMessage" role="status"></p>
+            <p class="demo-note">Демонстраційна форма: замовлення поки не надсилається.</p>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <a href="#top" class="logo">☕ Тепле Зерно</a>
+      <p>вул. Кавова, 12 · +38 (0XX) XXX-XX-XX</p>
+      <p>© <span id="year">2026</span> Тепле Зерно</p>
+    </div>
+  </footer>
+
+  <script>
+    const byId = (id) => document.getElementById(id);
+
+    // Мобільне меню
+    const nav = byId("nav");
+    const menuToggle = byId("menuToggle");
+
+    function setMenu(isOpen) {
+      nav.classList.toggle("open", isOpen);
+      menuToggle.setAttribute("aria-expanded", String(isOpen));
+      menuToggle.textContent = isOpen ? "✕" : "☰";
+    }
+
+    menuToggle.addEventListener("click", () => {
+      setMenu(!nav.classList.contains("open"));
+    });
+
+    nav.querySelectorAll("a").forEach((link) => {
+      link.addEventListener("click", () => setMenu(false));
+    });
+
+    // Вибір позиції з меню
+    document.querySelectorAll(".choose").forEach((button) => {
+      button.addEventListener("click", () => {
+        byId("item").value = button.dataset.item;
+        byId("formMessage").textContent = "";
+        byId("order").scrollIntoView();
+      });
+    });
+
+    // Дата у форматі РРРР-ММ-ДД за місцевим часом
+    function toDateValue(date) {
+      const month = String(date.getMonth() + 1).padStart(2, "0");
+      const day = String(date.getDate()).padStart(2, "0");
+      return `${date.getFullYear()}-${month}-${day}`;
+    }
+
+    const dateInput = byId("date");
+    dateInput.min = toDateValue(new Date());
+    dateInput.value = dateInput.min;
+
+    // Перевірка замовлення
+    const form = byId("order");
+    const message = byId("formMessage");
+
+    function showMessage(text, isError) {
+      message.textContent = text;
+      message.classList.toggle("error", isError);
+    }
+
+    form.addEventListener("submit", (event) => {
+      event.preventDefault();
+
+      const name = byId("name").value.trim();
+      const phone = byId("phone").value.replace(/[\s()-]/g, "");
+      const date = dateInput.value;
+      const time = byId("time").value;
+
+      if (name.length < 2) {
+        showMessage("Введіть ім’я (щонайменше 2 символи).", true);
+        return;
+      }
+
+      if (!/^\+?\d{10,15}$/.test(phone)) {
+        showMessage("Введіть коректний номер телефону.", true);
+        return;
+      }
+
+      const pickup = new Date(`${date}T${time}`);
+      const earliest = new Date(Date.now() + 15 * 60 * 1000);
+
+      if (pickup < earliest) {
+        showMessage("Оберіть час щонайменше за 15 хвилин від поточного.", true);
+        return;
+      }
+
+      const isWeekend = pickup.getDay() === 0 || pickup.getDay() === 6;
+      const opening = isWeekend ? "09:00" : "08:00";
+
+      if (time < opening || time > "20:00") {
+        showMessage(`У цей день замовлення можна забрати з ${opening} до 20:00.`, true);
+        return;
+      }
+
+      const item = byId("item").value;
+      const shownDate = pickup.toLocaleDateString("uk-UA");
+
+      showMessage(`${name}, дані перевірено: ${item}, ${shownDate} о ${time}. Це демо, замовлення не надіслано.`, false);
+    });
+
+    byId("year").textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
